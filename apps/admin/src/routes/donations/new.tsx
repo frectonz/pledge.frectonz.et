@@ -21,7 +21,7 @@ function NewDonation() {
         <h1>New donation</h1>
       </div>
 
-      <section className="panel box" style={{ maxWidth: "40rem" }}>
+      <section className="panel box">
         {charities.length === 0 ? (
           <p>
             Add a charity first on the <Link to="/charities">Charities</Link> page.
