@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pledge.frectonz.et/sitemap.xml

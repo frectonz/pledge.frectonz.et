@@ -1,0 +1,185 @@
+@import "../../../shared/styles.css";
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  margin: 2rem 0 2.5rem;
+  padding: 0.6rem 0.8rem;
+}
+.top .brand {
+  margin-right: auto;
+  font-weight: 700;
+}
+.top .brand.active {
+  background: none;
+  color: inherit;
+}
+.top .brand:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.top a {
+  text-decoration: none;
+  padding: 0.2rem 0.4rem;
+}
+.top a:hover,
+.top a.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.title h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+.title p {
+  margin: 0.3rem 0 0;
+}
+
+.panel {
+  padding: 1.2rem;
+  margin-bottom: 2rem;
+}
+.panel h2 {
+  margin: 0 0 1rem;
+  font-size: 1.2rem;
+}
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 2rem;
+}
+th,
+td {
+  text-align: left;
+  padding: 0.6rem 0.8rem;
+  border-bottom: 1px solid var(--ink);
+  vertical-align: top;
+}
+th {
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 500;
+}
+td.num,
+th.num {
+  text-align: right;
+  white-space: nowrap;
+}
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+tbody tr.link {
+  cursor: pointer;
+}
+tbody tr.link:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+tbody tr.link:hover .muted {
+  color: #ccc;
+}
+.empty {
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  align-items: center;
+}
+.hint {
+  margin: -0.4rem 0 0;
+}
+.certificate {
+  display: block;
+  max-width: 24rem;
+  width: 100%;
+  border: 1px solid var(--ink);
+}
+
+@media (max-width: 760px) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+  .hide-small {
+    display: none;
+  }
+}
+.receipts-title {
+  margin: 0.6rem 0 0;
+  font-size: 1.05rem;
+  border-top: 1px solid var(--ink);
+  padding-top: 1rem;
+}
+.receipt {
+  margin: 0;
+  border: 1px solid var(--ink);
+  padding: 0.8rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+.receipt legend {
+  padding: 0 0.4rem;
+  font-weight: 500;
+}
+@media (max-width: 760px) {
+  .receipt {
+    grid-template-columns: 1fr;
+  }
+}
+.recipients {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.recipient {
+  display: grid;
+  grid-template-columns: 1fr 9rem auto;
+  gap: 0.6rem;
+}
+.recipient button {
+  padding: 0.6rem 0.8rem;
+}
+.total {
+  margin: 0;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--ink);
+}
+@media (max-width: 760px) {
+  .recipient {
+    grid-template-columns: 1fr 7rem;
+  }
+  .recipient button {
+    grid-column: 1 / -1;
+  }
+}
+tr.sum td {
+  font-weight: 700;
+  border-top: 2px solid var(--ink);
+}

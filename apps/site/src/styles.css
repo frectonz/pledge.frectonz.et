@@ -1,0 +1,360 @@
+@import "../../../shared/styles.css";
+
+:root {
+  --lane: 150px;
+}
+
+header {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2.5rem;
+  align-items: center;
+  padding: 3.5rem 0 3rem;
+}
+.huge {
+  margin: 0;
+  font-size: clamp(5rem, 13vw, 10.5rem);
+  font-weight: 700;
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+  text-shadow: var(--s) var(--s) var(--shadow);
+}
+.huge small {
+  display: block;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-shadow: none;
+  margin-top: 2rem;
+}
+.about {
+  padding: 1rem 1.1rem;
+  line-height: 1.8;
+}
+.about p {
+  margin: 0;
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 0.9rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--ink);
+}
+
+.lanes {
+  display: grid;
+  grid-template-columns: 1fr var(--lane) 1fr;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+.lanes div {
+  padding: 0.7rem 1rem;
+  font-weight: 500;
+}
+.lanes div:first-child {
+  text-align: right;
+}
+.lanes div:nth-child(2) {
+  text-align: center;
+}
+
+.spine {
+  position: relative;
+  padding: 1rem 0 0;
+}
+.spine::before {
+  content: "";
+  position: absolute;
+  top: 4rem;
+  bottom: 4rem;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--ink);
+}
+.month {
+  display: grid;
+  grid-template-columns: 1fr var(--lane) 1fr;
+  align-items: start;
+  row-gap: 1.2rem;
+  padding-top: 2.5rem;
+}
+.node {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 0.5rem 0.8rem;
+}
+.node b {
+  display: block;
+  font-weight: 400;
+  font-size: 0.9rem;
+}
+.node span {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.month {
+  row-gap: 1rem;
+}
+.gift.etb {
+  grid-column: 1;
+  justify-self: end;
+  margin-right: 1.5rem;
+}
+.gift.usd {
+  grid-column: 3;
+  justify-self: start;
+  margin-left: 1.5rem;
+}
+.gift {
+  position: relative;
+  width: min(23rem, calc(100% - 1.5rem));
+  display: block;
+  text-decoration: none;
+  padding: 0.6rem 0.8rem;
+}
+.gift::after {
+  content: "";
+  position: absolute;
+  top: 1.15rem;
+  width: calc(1.5rem + var(--lane) / 2);
+  border-top: 2px solid var(--ink);
+}
+.gift.etb::after {
+  right: calc(-1.5rem - var(--lane) / 2 - 1px);
+}
+.gift.usd::after {
+  left: calc(-1.5rem - var(--lane) / 2 - 1px);
+}
+.gift .row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-weight: 500;
+}
+.gift small {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--muted);
+}
+a.gift:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+a.gift:hover small {
+  color: #ccc;
+}
+
+.origin {
+  grid-column: 1 / -1;
+  justify-self: center;
+  position: relative;
+  z-index: 1;
+  width: min(34rem, 100%);
+  padding: 0.6rem;
+  margin: 0;
+}
+.origin .zoom,
+.origin .zoom:hover,
+.origin .zoom:active {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  transform: none;
+  cursor: zoom-in;
+}
+.origin img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--ink);
+}
+.origin img:fullscreen {
+  object-fit: contain;
+  background: var(--ink);
+  border: 0;
+  cursor: zoom-out;
+}
+.origin figcaption {
+  padding: 0.6rem 0.2rem 0;
+}
+
+.next {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(40rem, 100%);
+  margin: 0;
+  padding: 1.2rem;
+  position: relative;
+  z-index: 1;
+}
+.next h2 {
+  margin: 0 0 0.3rem;
+  font-size: 1.7rem;
+}
+.next p {
+  margin: 0 0 1rem;
+}
+.next button {
+  margin-top: 1rem;
+}
+.next .error {
+  margin: 1rem 0 0;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+.full {
+  grid-column: 1 / -1;
+}
+.turnstile {
+  margin-top: 1rem;
+  min-height: 65px;
+}
+
+.cta {
+  margin: 3rem auto 0;
+  max-width: 46rem;
+  padding: 1.6rem;
+  display: flex;
+  flex-direction: column;
+}
+.cta h2 {
+  margin: 0 0 0.6rem;
+  font-size: 2rem;
+  line-height: 1.1;
+}
+.cta p {
+  margin: 0 0 0.7rem;
+  line-height: 1.75;
+}
+.cta a {
+  align-self: flex-end;
+  margin-top: 0.6rem;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0.6rem 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 3px 3px rgb(255 255 255 / 0.35);
+}
+.cta a:hover {
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 0 0 0 1px var(--paper);
+}
+
+@media (max-width: 760px) {
+  header {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding-top: 2rem;
+  }
+  .lanes {
+    display: none;
+  }
+  .huge {
+    font-size: min(30vw, 8rem);
+  }
+  .spine::before {
+    display: none;
+  }
+  .month {
+    position: relative;
+    grid-template-columns: 1fr;
+    padding-left: 2rem;
+    gap: 0.8rem;
+    padding-top: 2rem;
+  }
+  .month::before {
+    content: "";
+    position: absolute;
+    left: 0.75rem;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--ink);
+  }
+  .month:first-child::before {
+    top: calc(2rem + 1.15rem);
+  }
+  .month:last-child::before {
+    bottom: auto;
+    height: calc(2rem + 1.15rem + 1px);
+  }
+  .origin,
+  .next {
+    grid-column: 1;
+    justify-self: stretch;
+  }
+  .node {
+    margin-left: -2rem;
+  }
+  .origin::after,
+  .next::after {
+    content: "";
+    position: absolute;
+    top: 1.15rem;
+    left: calc(-1.25rem - 1px);
+    width: 1.25rem;
+    border-top: 2px solid var(--ink);
+  }
+  .node {
+    grid-column: 1;
+    justify-self: start;
+    text-align: left;
+  }
+  .gift.etb,
+  .gift.usd {
+    grid-column: 1;
+    justify-self: stretch;
+    margin: 0;
+    width: 100%;
+  }
+  .gift.etb::after,
+  .gift.usd::after {
+    left: calc(-1.25rem - 1px);
+    right: auto;
+    width: 1.25rem;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lost {
+  max-width: 32rem;
+  margin: 6rem auto 0;
+  padding: 1.5rem;
+}
+.lost h1 {
+  margin: 0 0 0.5rem;
+  font-size: 2rem;
+}
+.lost p {
+  margin: 0;
+}
+.lost button {
+  margin-top: 1rem;
+}
+
+.back {
+  margin: 3rem 0 2rem;
+  text-align: center;
+}
+.back a {
+  color: var(--ink);
+}

@@ -1,0 +1,45 @@
+{
+  "name": "pledge.frectonz.et",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "alchemy dev",
+    "deploy": "alchemy deploy",
+    "check": "biome check .",
+    "format": "biome check --write .",
+    "typecheck": "tsc -p . && tsc -p apps/site && tsc -p apps/admin"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.26.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.26.0",
+  "dependencies": {
+    "@alchemy.run/cloudflare": "2.0.0-beta.88",
+    "@alchemy.run/drizzle": "2.0.0-beta.88",
+    "@effect/platform-bun": "^4.2.0",
+    "@effect/platform-node": "^4.2.0",
+    "@tanstack/react-router": "^1.171.0",
+    "@tanstack/react-start": "^1.170.1",
+    "alchemy": "2.0.0-beta.88",
+    "drizzle-orm": "1.0.0-rc.5",
+    "effect": "^4.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@alchemy.run/frontend-frameworks": "2.0.0-beta.88",
+    "@biomejs/biome": "^2.6.10",
+    "@cloudflare/workers-types": "^5.20261203.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "drizzle-kit": "1.0.0-rc.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  }
+}
