@@ -13,17 +13,20 @@ export default Alchemy.Stack(
     state: Cloudflare.state(),
   },
   Effect.gen(function* () {
-    const bucket = yield* Cloudflare.R2.Bucket("Bucket");
+    const bucket = yield* Cloudflare.R2.Bucket("Bucket", { name: "pledge-receipts" });
     const schema = yield* Drizzle.Schema("Schema", { schema: "./shared/server/schema.ts", dialect: "sqlite" });
-    const database = yield* Cloudflare.D1.Database("Database", { migrations: schema });
+    const database = yield* Cloudflare.D1.Database("Database", { name: "pledge", migrations: schema });
     const widget = yield* Cloudflare.Turnstile.Widget("RecommendWidget", {
+      name: "pledge-recommend",
       domains: ["pledge.frectonz.et"],
       mode: "managed",
     });
 
     const site = yield* Cloudflare.Website.Vite("Site", {
+      name: "pledge-site",
       rootDir: "apps/site",
       domain: "pledge.frectonz.et",
+      workersDev: false,
       env: {
         DB: database,
         BUCKET: bucket,
@@ -33,10 +36,11 @@ export default Alchemy.Stack(
     });
 
     const admin = yield* Cloudflare.Website.Vite("Admin", {
+      name: "pledge-admin",
       rootDir: "apps/admin",
       domain: "admin.pledge.frectonz.et",
       workersDev: false,
-      access: { policies: [{ decision: "allow", include: [{ email: ADMIN_EMAIL }] }] },
+      access: { name: "Pledge Admin", policies: [{ decision: "allow", include: [{ email: ADMIN_EMAIL }] }] },
       env: { DB: database, BUCKET: bucket },
     });
 
