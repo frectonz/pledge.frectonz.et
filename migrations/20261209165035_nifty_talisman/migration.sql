@@ -1,0 +1,1 @@
+ALTER TABLE `recommendations` ADD `contact` text;

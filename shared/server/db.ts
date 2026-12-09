@@ -126,6 +126,7 @@ export const listRecommendations = async () => {
 export const addRecommendation = async (recommendation: {
   charityName: string;
   website: string | null;
+  contact: string;
   message: string | null;
 }) => {
   await db.insert(recommendations).values(recommendation);

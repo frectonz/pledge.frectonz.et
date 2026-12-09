@@ -119,6 +119,7 @@ export type DonationRow = z.output<typeof DonationInput>;
 export const RecommendationInput = z.object({
   charityName: z.string().trim().min(1, "A charity name is required.").max(200),
   website: optionalText(500),
+  contact: z.string().trim().min(1, "Please add a way to reach them.").max(2000),
   message: optionalText(4000),
   turnstileToken: z.string().min(1, "Please complete the human check first."),
 });

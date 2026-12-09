@@ -18,6 +18,7 @@ export function RecommendForm({ sitekey }: { sitekey: string }) {
     const input = RecommendationInput.safeParse({
       charityName: form.get("charityName"),
       website: form.get("website"),
+      contact: form.get("contact"),
       message: form.get("message"),
       turnstileToken: token ?? "",
     });
@@ -58,8 +59,12 @@ export function RecommendForm({ sitekey }: { sitekey: string }) {
           <input name="charityName" required maxLength={200} />
         </label>
         <label>
-          Website
+          Website (optional)
           <input name="website" type="url" maxLength={500} placeholder="https://" />
+        </label>
+        <label className="full">
+          How to reach them
+          <textarea name="contact" required rows={3} maxLength={2000} placeholder="Phone, email, Telegram or address" />
         </label>
         <label className="full">
           Why this one?

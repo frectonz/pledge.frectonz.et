@@ -36,6 +36,7 @@ function Recommendations() {
           <thead>
             <tr>
               <th>Charity</th>
+              <th>Contact</th>
               <th>Why</th>
               <th className="hide-small">Received</th>
               <th />
@@ -53,6 +54,7 @@ function Recommendations() {
                     r.charityName
                   )}
                 </td>
+                <td style={{ whiteSpace: "pre-wrap" }}>{r.contact}</td>
                 <td style={{ whiteSpace: "pre-wrap" }}>{r.message}</td>
                 <td className="hide-small">{r.createdAt.slice(0, 10)}</td>
                 <td className="num">

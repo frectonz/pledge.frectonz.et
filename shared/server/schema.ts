@@ -78,6 +78,7 @@ export const recommendations = sqliteTable("recommendations", {
   id: id(),
   charityName: text("charity_name").notNull(),
   website: text("website"),
+  contact: text("contact"),
   message: text("message"),
   createdAt: createdAt(),
 });
