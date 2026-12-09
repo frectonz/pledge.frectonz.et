@@ -7,7 +7,7 @@ import {
   firstIssue,
 } from "@shared/model";
 import { type SubmitEvent, useState } from "react";
-import { ErrorText, SubmitButton, text, useAction } from "./ui";
+import { ErrorText, SubmitButton, useAction } from "./ui";
 
 export function CharityForm(props: {
   charity?: Charity;
@@ -24,9 +24,9 @@ export function CharityForm(props: {
     const form = new FormData(formElement);
     const input: CharityInput = {
       name: String(form.get("name") ?? ""),
-      website: text(form, "website"),
+      website: String(form.get("website") ?? ""),
       type,
-      paymentDetails: text(form, "paymentDetails"),
+      paymentDetails: String(form.get("paymentDetails") ?? ""),
     };
     const parsed = CharityInput.safeParse(input);
     if (!parsed.success) return action.setError(firstIssue(parsed.error));

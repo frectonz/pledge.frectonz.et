@@ -12,7 +12,7 @@ import {
   RECEIPT_STEPS_FOR,
 } from "@shared/model";
 import { type SubmitEvent, useState } from "react";
-import { ErrorText, SubmitButton, text, useAction } from "./ui";
+import { ErrorText, SubmitButton, useAction } from "./ui";
 
 interface Recipient {
   readonly key: number;
@@ -60,7 +60,7 @@ export function DonationForm(props: {
       donatedOn: String(form.get("donatedOn") ?? ""),
       currency,
       etbPerUsd: currency === "ETB" && rate !== "" ? Number(rate) : null,
-      reference: text(form, "reference"),
+      reference: String(form.get("reference") ?? ""),
       fee: Number(fee) || 0,
       allocations: recipients.map((r) => ({ charityId: r.charityId, amount: Number(r.amount) })),
     };
