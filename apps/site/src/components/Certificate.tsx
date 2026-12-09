@@ -25,7 +25,7 @@ export function Certificate() {
         />
       </button>
 
-      <figcaption>Signed on {day(PLEDGE_DATE, "short")}</figcaption>
+      <figcaption>Signed on {day(PLEDGE_DATE)}</figcaption>
     </figure>
   );
 }

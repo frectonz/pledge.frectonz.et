@@ -19,8 +19,8 @@ export const etbShort = (cents: number) =>
 
 const utc = (iso: string) => new Date(`${iso}T00:00:00Z`);
 
-export const day = (iso: string, month: "long" | "short" = "long") =>
-  utc(iso).toLocaleDateString("en-GB", { day: "numeric", month, year: "numeric", timeZone: "UTC" });
+export const day = (iso: string) =>
+  utc(iso).toLocaleDateString("en-US", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
 export const month = (yyyyMm: string) =>
   utc(`${yyyyMm}-01`).toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
